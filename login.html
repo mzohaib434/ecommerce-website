@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+
+            <div class="input-box">
+                <input type="email" id="loginEmail" placeholder="Email Address">
+                <i class="fa-solid fa-envelope"></i>
+                <div class="error" id="loginEmailError">Enter a valid email</div>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <i class="fa-solid fa-eye" id="loginTogglePassword"></i>
+                <div class="error" id="loginPasswordError">Password must be at least 6 characters</div>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+            <div class="signup-link">
+                Don't have an account?
+                <a href="signup.html">Sign Up</a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+
+        const loginEmail = document.getElementById("loginEmail");
+        const loginPassword = document.getElementById("loginPassword");
+
+        const loginEmailError = document.getElementById("loginEmailError");
+        const loginPasswordError = document.getElementById("loginPasswordError");
+
+        const loginTogglePassword = document.getElementById("loginTogglePassword");
+
+        loginTogglePassword.addEventListener("click", () => {
+
+            const type = loginPassword.type === "password" ? "text" : "password";
+
+            loginPassword.type = type;
+
+            loginTogglePassword.classList.toggle("fa-eye");
+            loginTogglePassword.classList.toggle("fa-eye-slash");
+
+        });
+
+        loginForm.addEventListener("submit", (e) => {
+
+            e.preventDefault();
+
+            let valid = true;
+
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if (!loginEmail.value.match(emailPattern)) {
+                loginEmailError.style.display = "block";
+                valid = false;
+            }
+            else {
+                loginEmailError.style.display = "none";
+            }
+
+            if (loginPassword.value.length < 6) {
+                loginPasswordError.style.display = "block";
+                valid = false;
+            }
+            else {
+                loginPasswordError.style.display = "none";
+            }
+
+            if (valid) {
+                alert("Login Successful!");
+                loginForm.reset();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
